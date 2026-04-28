@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Dashboard</h2>
+        <p class="text-muted mb-0">Welcome, <strong>{{ current_user.username }}</strong></p>
+    </div>
+    <a href="{{ url_for('add') }}" class="btn btn-primary">+ Add task</a>
+</div>
+
+<div class="mb-3">
+    <h6 class="mb-2">Filter</h6>
+    <div class="btn-group" role="group">
+        <a href="{{ url_for('dashboard', sort=selected_sort) }}"
+           class="btn {% if not selected_filter %}btn-primary{% else %}btn-outline-primary{% endif %}">
+            All
+        </a>
+        <a href="{{ url_for('dashboard', filter='done', sort=selected_sort) }}"
+           class="btn {% if selected_filter == 'done' %}btn-primary{% else %}btn-outline-primary{% endif %}">
+            Done
+        </a>
+        <a href="{{ url_for('dashboard', filter='pending', sort=selected_sort) }}"
+           class="btn {% if selected_filter == 'pending' %}btn-primary{% else %}btn-outline-primary{% endif %}">
+            Pending
+        </a>
+    </div>
+</div>
+
+<div class="mb-4">
+    <h6 class="mb-2">Sort</h6>
+    <div class="btn-group" role="group">
+        <a href="{{ url_for('dashboard', filter=selected_filter, sort='status') }}"
+           class="btn {% if selected_sort == 'status' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+            Status
+        </a>
+        <a href="{{ url_for('dashboard', filter=selected_filter, sort='alpha') }}"
+           class="btn {% if selected_sort == 'alpha' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+            A-Z
+        </a>
+        <a href="{{ url_for('dashboard', filter=selected_filter, sort='alpha_desc') }}"
+           class="btn {% if selected_sort == 'alpha_desc' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+            Z-A
+        </a>
+    </div>
+</div>
+
+{% if all_user_task %}
+    <div class="d-flex flex-column gap-3">
+        {% for task in all_user_task %}
+            <div class="card shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="mb-1">{{ task.task }}</h5>
+
+                        {% if task.done %}
+                            <span class="badge bg-success">Done</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('toggle_task', id=task.id) }}"
+                           class="btn btn-outline-secondary btn-sm">
+                            Toggle
+                        </a>
+                        <a href="{{ url_for('edit', id=task.id) }}"
+                           class="btn btn-outline-warning btn-sm">
+                            Edit
+                        </a>
+                        <a href="{{ url_for('delete', id=task.id) }}"
+                           class="btn btn-outline-danger btn-sm">
+                            Delete
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        You don’t have any task yet.
+    </div>
+{% endif %}
+
+{% endblock %}

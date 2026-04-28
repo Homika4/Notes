@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    {{ form.username.label }} {{ form.username() }}
+    {{ form.password.label }} {{ form.password() }}
+    {{ form.confirm.label }} {{ form.confirm() }}
+
+    {{ form.submit() }}
+
+</form>
+
+{% endblock %}
